@@ -73,11 +73,6 @@ fun GreetingImage(message: String, firma: String, modifier: Modifier = Modifier)
     Column(
         verticalArrangement = Arrangement.Center, modifier = modifier
     ) {
-    val image = painterResource(R.drawable.croc)
-    Image(
-        painter = image,
-        contentDescription = "Un cocodrilo muy chulo"
-    )
         Text(
             text = message,
             color = Color.White,
@@ -85,6 +80,11 @@ fun GreetingImage(message: String, firma: String, modifier: Modifier = Modifier)
             lineHeight = 36.sp,
             textAlign = TextAlign.Center
         )
+    val image = painterResource(R.drawable.croc)
+    Image(
+        painter = image,
+        contentDescription = "Un cocodrilo muy chulo"
+    )
         Text(
             text = firma,
             color = Color(0xFFFABADA),
