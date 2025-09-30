@@ -12,7 +12,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontStyle.Companion
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.example.pruebaskotlin.ui.theme.PruebasKotlinTheme
 
 class MainActivity : ComponentActivity() {
@@ -23,8 +30,9 @@ class MainActivity : ComponentActivity() {
             PruebasKotlinTheme {
                 Scaffold( modifier = Modifier.fillMaxSize() ) { innerPadding ->
                     GreetingText(
-                        message = "Esto es una prueba",
-                        modifier = Modifier.padding(innerPadding).background(color = Color.Magenta)
+                        message = "Esto es una prueba de una aplicacion que esta corriendo en clase",
+                        firma = "Iris Castro",
+                        modifier = Modifier.padding(innerPadding)
                     )
                 }
             }
@@ -33,8 +41,22 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun GreetingText(message: String, modifier: Modifier = Modifier) {
-    Text(text = message, modifier = modifier, color=Color.White)
+fun GreetingText(message: String, firma: String, modifier: Modifier = Modifier) {
+    Text(
+        text = message,
+        modifier = modifier.background(color = Color.Magenta).padding(8.dp),
+        color=Color.White,
+        fontSize = 30.sp,
+        textAlign = TextAlign.Center
+    )
+    Text(
+        text = firma,
+        modifier = modifier.padding(6.dp),
+        color = Color(0xFFFABADA),
+        // fontSize = ,
+        fontStyle = FontStyle.Italic,
+        textAlign = TextAlign.End
+    )
 }
 
 /*@Composable
@@ -50,6 +72,6 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun GreetingTextPreview() {
     PruebasKotlinTheme {
-        GreetingText("Esto es una prueba")
+        GreetingText("Esto es una prueba", "Yo")
     }
 }
